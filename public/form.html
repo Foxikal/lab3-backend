@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Реєстрація користувача</title>
+</head>
+<body>
+  <h1>Форма реєстрації</h1>
+  <form id="userForm">
+    <label>Ім’я:</label><br>
+    <input type="text" id="name" required><br><br>
+    
+    <label>Електронна пошта:</label><br>
+    <input type="email" id="email" required><br><br>
+    
+    <label>Пароль:</label><br>
+    <input type="password" id="password" required><br><br>
+    
+    <button type="submit">Надіслати</button>
+  </form>
+
+  <script>
+    // Збір і збереження у localStorage
+    const form = document.getElementById('userForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const user = {
+        name: form.name.value,
+        email: form.email.value,
+        password: form.password.value
+      };
+
+      // збереження у localStorage
+      localStorage.setItem('userData', JSON.stringify(user));
+
+      // відправка на сервер
+      const res = await fetch('/api/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user)
+      });
+
+      const data = await res.json();
+      alert('Користувача створено: ' + data.name);
+    });
+  </script>
+</body>
+</html>

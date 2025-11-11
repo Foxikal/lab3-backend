@@ -1,6 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import Item from '../models/Item.mongo.js';
+import Item from '../models/item.mongo.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
